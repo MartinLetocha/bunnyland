@@ -63,6 +63,8 @@ public class BunnyAI : MonoBehaviour
     {
         EventHandler.OnFoodLocation += OnFoodLocation;
         EventHandler.OnNotifyFoodDeath += OnNotifyFoodDeath;
+        subAnim.keepAnimatorStateOnDisable = true;
+        animator.keepAnimatorStateOnDisable = true;
     }
 
     private void OnDestroy()
