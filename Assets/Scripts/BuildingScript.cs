@@ -8,7 +8,11 @@ public class BuildingScript : MonoBehaviour
     private BunnyAI[] bunnyStorage = new BunnyAI[5];
     private MenuHandler menuHandler;
     private BunnySpawner bunnySpawner;
+private MenuHandler menu;
     public Guid guid = Guid.NewGuid();
+    private bool isBreedTimerOn = false;
+    private float breedTime = 0f;
+    private float timeToBreed = 120f; //in seconds
 
     void Start()
     {
@@ -16,6 +20,19 @@ public class BuildingScript : MonoBehaviour
         menuHandler = GameObject.Find("MenuHandler").GetComponent<MenuHandler>();
         bunnySpawner = GameObject.Find("BunnySpawner").GetComponent<BunnySpawner>();
     }
+
+    void Update()
+    {
+        if(isBreedTimerOn && buildingType == BuildingType.Hole)
+        {
+            breedTime += Time.deltaTime;
+            if(breedTime >= timeToBreed)
+            {breedTime = 0; SpawnNewBunny();}
+        }
+    }
+
+    void SpawnNewBunny()
+{bunnySpawner.SpawnNew(bunnyStorage[0], bunnyStorage[1],this.transform.position);} //change pos to in front of building
 
     void OnDestroy()
     {
@@ -37,6 +54,7 @@ public class BuildingScript : MonoBehaviour
                 {
                     bunnyStorage[1] = bunny;
                     bunnySpawner.RemoveBunnyFromPlayer();
+                    isBreedTimerOn = true;
                     return;
                 }
 
@@ -54,6 +72,7 @@ public class BuildingScript : MonoBehaviour
                 if (!bunnyStorage[0] && !bunnyStorage[1])
                     return;
                 bunnySpawner.GiveBunnyToPlayer(bunnyStorage[0]);
+isBreedTimerOn = false;
                 if (bunnyStorage[1])
                 {
                     bunnyStorage[0] = bunnyStorage[1];
