@@ -23,7 +23,11 @@ public class BunnySpawner : MonoBehaviour
 
     public void SpawnNew(BunnyAI parent1, BunnyAI parent2, Vector3 position)
     {
-        
+        position.y = terrain.SampleHeight(position);
+        var bunny = Instantiate(this.bunny, pos, Quaternion.identity, this.transform);
+        var data = bunny.GetComponent<BunnyData>();
+        data.name = names[random]; //pseudo
+        data.furColor = Color.Random(); //pseudo
     }
 
     void SpawnInitial()
