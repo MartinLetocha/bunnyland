@@ -5,6 +5,7 @@ public class BunnySpawner : MonoBehaviour
     public Terrain terrain;
     public GameObject bunny;
     public PlayerMovement player;
+
     void Start()
     {
         SpawnInitial();
@@ -19,7 +20,12 @@ public class BunnySpawner : MonoBehaviour
     {
         player.ReceiveBunny(bnuy);
     }
-    
+
+    public void SpawnNew(BunnyAI parent1, BunnyAI parent2, Vector3 position)
+    {
+        
+    }
+
     void SpawnInitial()
     {
         Vector3 pos = new Vector3(10, 0, 0);
@@ -29,7 +35,7 @@ public class BunnySpawner : MonoBehaviour
         data.Name = "Cassandra";
         data.furColor = Color.sandyBrown;
         data.bowEnabled = true;
-        
+
         pos = new Vector3(10, 0, 5);
         pos.y = terrain.SampleHeight(pos);
         bunny = Instantiate(this.bunny, pos, Quaternion.identity, this.transform);
@@ -37,7 +43,7 @@ public class BunnySpawner : MonoBehaviour
         data.Name = "Bela";
         data.furColor = Color.softYellow;
         data.eyelinerEnabled = true;
-        
+
         pos = new Vector3(10, 0, 8);
         pos.y = terrain.SampleHeight(pos);
         bunny = Instantiate(this.bunny, pos, Quaternion.identity, this.transform);
@@ -46,14 +52,14 @@ public class BunnySpawner : MonoBehaviour
         data.furColor = Color.gray;
         data.chokerEnabled = true;
         data.chokerColor = Color.red;
-        
+
         pos = new Vector3(10, 0, 10);
         pos.y = terrain.SampleHeight(pos);
         bunny = Instantiate(this.bunny, pos, Quaternion.identity, this.transform);
         data = bunny.GetComponent<BunnyData>();
         data.Name = "Daniela";
         data.flowerEnabled = true;
-        
+
         pos = new Vector3(10, 0, 12);
         pos.y = terrain.SampleHeight(pos);
         bunny = Instantiate(this.bunny, pos, Quaternion.identity, this.transform);
@@ -62,10 +68,9 @@ public class BunnySpawner : MonoBehaviour
         data.furColor = Color.saddleBrown;
         data.hornsEnabled = true;
     }
-    
-    
+
+
     void Update()
     {
-        
     }
 }

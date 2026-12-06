@@ -4,11 +4,10 @@ using UnityEngine;
 public class BuildingScript : MonoBehaviour
 {
     public BuildingType buildingType = BuildingType.None;
-    [SerializeField]
-    private BunnyAI[] bunnyStorage = new BunnyAI[5];
+    [SerializeField] private BunnyAI[] bunnyStorage = new BunnyAI[5];
     private MenuHandler menuHandler;
     private BunnySpawner bunnySpawner;
-private MenuHandler menu;
+    private MenuHandler menu;
     public Guid guid = Guid.NewGuid();
     private bool isBreedTimerOn = false;
     private float breedTime = 0f;
@@ -23,16 +22,21 @@ private MenuHandler menu;
 
     void Update()
     {
-        if(isBreedTimerOn && buildingType == BuildingType.Hole)
+        if (isBreedTimerOn && buildingType == BuildingType.Hole)
         {
             breedTime += Time.deltaTime;
-            if(breedTime >= timeToBreed)
-            {breedTime = 0; SpawnNewBunny();}
+            if (breedTime >= timeToBreed)
+            {
+                breedTime = 0;
+                SpawnNewBunny();
+            }
         }
     }
 
     void SpawnNewBunny()
-{bunnySpawner.SpawnNew(bunnyStorage[0], bunnyStorage[1],this.transform.position);} //change pos to in front of building
+    {
+        bunnySpawner.SpawnNew(bunnyStorage[0], bunnyStorage[1], this.transform.position);
+    } //change pos to in front of building
 
     void OnDestroy()
     {
@@ -72,12 +76,13 @@ private MenuHandler menu;
                 if (!bunnyStorage[0] && !bunnyStorage[1])
                     return;
                 bunnySpawner.GiveBunnyToPlayer(bunnyStorage[0]);
-isBreedTimerOn = false;
+                isBreedTimerOn = false;
                 if (bunnyStorage[1])
                 {
                     bunnyStorage[0] = bunnyStorage[1];
                     bunnyStorage[1] = null; //TODO: bunny is paused when taken out
                 }
+
                 break;
         }
     }
